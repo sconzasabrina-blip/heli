@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<title>Helicóptero en vivo</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#wrap{position:relative;width:100%;height:100%}
+#stage{position:absolute;inset:0}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx,#ov,#cab{pointer-events:none}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,10,13,.94);text-align:center;padding:20px;z-index:60}
+#cover h1{margin:0;font-size:22px}
+#cover p{margin:0;max-width:360px;color:#c9d1db}
+#cover p.long{display:none}
+#go{font:inherit;font-size:18px;font-weight:700;color:#fff;background:#fe2c55;border:0;border-radius:24px;padding:12px 34px;cursor:pointer}
+#go:disabled{opacity:.6}
+#msg{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:7px 14px;border-radius:16px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#msg.on{opacity:1}
+.hid{display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"><canvas id="cv"></canvas><canvas id="fx"></canvas><canvas id="cab" style="display:none"></canvas><canvas id="ov"></canvas></div><div id="msg"></div></div>
+<div id="cover">
+  <h1>🚁 Helicóptero en vivo</h1>
+  <p class="short">Escribí lo que querés que haga: "mirá a la derecha", "mirá al parque", "tirale 4 cohetes a los barcos", "cañón a la torre", "acercá"… Claude lo lee y lo hace. También podés tocar la pantalla para disparar. La foto es de 180°: solo se ve de frente.</p>
+  <p class="long"></p>
+  <button id="go" disabled>Cargando…</button>
+</div>
+<input id="cmdIn" autocomplete="off" enterkeyhint="send">
+<div class="hid"><button id="bPlay">Pausa</button><button id="bRadar" aria-pressed="true">Radar</button><button id="bReset">Reiniciar</button></div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="live.js"></script>
+<script src="ojos.js"></script>
+</body>
+</html>
